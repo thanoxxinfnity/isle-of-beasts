@@ -5,7 +5,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 enum class WeaponTier(
-    val name: String,
+    val displayName: String,
     val damage: Int,
     val reach: Float,
     val arcDeg: Float,
@@ -47,7 +47,7 @@ data class Swing(val origin: Vec, val angle: Float, val reach: Float, val arcRad
 }
 
 enum class BeastKind(
-    val name: String, val maxHp: Int, val damage: Int, val reach: Float, val speed: Float,
+    val displayName: String, val maxHp: Int, val damage: Int, val reach: Float, val speed: Float,
     val radius: Float, val score: Int, val body: Int, val accent: Int, val eye: Int,
     val gold: IntRange, val potion: IntRange
 ) {

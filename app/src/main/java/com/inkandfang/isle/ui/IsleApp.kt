@@ -545,7 +545,7 @@ fun DrawScope.drawHUD(s: com.inkandfang.isle.game.WorldState, w: Float, h: Float
 
     // Weapon name (bottom left of the attack button).
     val wpn = TextStyle(fontSize = 10.sp, color = Color(withAlpha(Palette.parchment, 0.85f)))
-    drawText(tm, p.weapon.name, style = wpn,
+    drawText(tm, p.weapon.displayName, style = wpn,
         topLeft = Offset(w * 0.72f, h * 0.9f))
 
     // Weapon cooldown (bottom right).

@@ -180,7 +180,7 @@ class GameEngine {
             // enrage below 35%
             if (!nb.enraged && nb.hp < nb.kind.maxHp * 0.35f) {
                 nb = nb.copy(enraged = true, cooldown = 0.4f)
-                banner = "${nb.kind.name} is enraged!"
+                banner = "${nb.kind.displayName} is enraged!"
                 bannerT = 1.6f
             }
             // player body collision push-out
@@ -195,7 +195,7 @@ class GameEngine {
                 val pot = nb.kind.potion.random(rng)
                 if (pot > 0) pickups = pickups + Pickup(nb.pos + Vec(-10f, -6f), PickupKind.POTION, pot * 25)
                 p = p.copy(score = p.score + nb.kind.score, kills = p.kills + 1)
-                banner = "${nb.kind.name} slain"
+                banner = "${nb.kind.displayName} slain"
                 bannerT = 1.2f
                 splats = (splats + Splat(nb.pos, Palette.bloodDark, nb.radius * 1.4f, rng.nextInt())).takeLast(40)
             }
@@ -262,7 +262,7 @@ class GameEngine {
                     val w = WeaponTier.entries.getOrElse(
                         WeaponTier.entries.indexOf(p.weapon) + 1) { WeaponTier.EMBER_AXE }
                     p = p.copy(weapon = w, hp = (p.hp + 25).coerceAtMost(p.maxHp))
-                    banner = "Wave $n: ${w.name} found!"
+                    banner = "Wave $n: ${w.displayName} found!"
                     bannerT = 2.2f
                 }
             } else {
