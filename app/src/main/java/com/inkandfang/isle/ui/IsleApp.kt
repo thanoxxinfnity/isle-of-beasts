@@ -52,7 +52,7 @@ class Joystick {
 
 private fun withAlpha(color: Int, alpha: Float): Int {
     val a = (alpha.coerceIn(0f, 1f) * 255).toInt()
-    return (color and 0x00FFFFFF) or (a shl 24)
+    return (color and 0x00FFFFFF.toInt()) or (a shl 24)
 }
 
 @Composable
@@ -275,11 +275,11 @@ fun DrawScope.drawPickups(pickups: List<Pickup>, time: Float, sx: Float, sy: Flo
         when (pk.kind) {
             PickupKind.GOLD -> {
                 drawCircle(Color(Palette.gold), radius = 10f, center = Offset(x, y))
-                drawCircle(Color(0xFFFFE7A8), radius = 5f, center = Offset(x, y))
+                drawCircle(Color(0xFFFFE7A8.toInt()), radius = 5f, center = Offset(x, y))
             }
             PickupKind.POTION -> {
                 drawCircle(Color(Palette.ember), radius = 10f, center = Offset(x, y))
-                drawCircle(Color(0xFFFFF3D6), radius = 4f, center = Offset(x, y - 2f))
+                drawCircle(Color(0xFFFFF3D6.toInt()), radius = 4f, center = Offset(x, y - 2f))
             }
         }
     }
@@ -297,7 +297,7 @@ fun DrawScope.drawBeasts(beasts: List<Beast>, sx: Float, sy: Float) {
         val py = sy + b.pos.y
 
         // Shadow.
-        drawOval(Color(0x33000000), topLeft = Offset(px - r, py + r * 0.6f),
+        drawOval(Color(0x33000000.toInt()), topLeft = Offset(px - r, py + r * 0.6f),
             size = Size(r * 2f, r * 0.7f))
 
         when (k) {
@@ -474,7 +474,7 @@ fun DrawScope.drawPlayer(p: PlayerState, sx: Float, sy: Float) {
             center = Offset(px, py))
     }
     // Shadow.
-    drawOval(Color(0x22000000), topLeft = Offset(px - 14f, py + 12f), size = Size(28f, 9f))
+    drawOval(Color(0x22000000.toInt()), topLeft = Offset(px - 14f, py + 12f), size = Size(28f, 9f))
     // Coat.
     val bob = if (p.isMoving) sin(p.walkPhase) * 2f else 0f
     drawCircle(Color(Palette.playerCoat), radius = 17f, center = Offset(px, py + bob))
@@ -487,7 +487,7 @@ fun DrawScope.drawPlayer(p: PlayerState, sx: Float, sy: Float) {
     val ly = py + sin(p.facing) * 24f + bob
     drawCircle(Color(withAlpha(Palette.lantern, 0.5f)), radius = 9f, center = Offset(lx, ly))
     drawCircle(Color(Palette.lantern), radius = 5f, center = Offset(lx, ly))
-    drawCircle(Color(0xFFFFF3D6), radius = 2.5f, center = Offset(lx, ly))
+    drawCircle(Color(0xFFFFF3D6.toInt()), radius = 2.5f, center = Offset(lx, ly))
 
     // Weapon arc while swinging.
     if (p.swingTimer > 0f) {
@@ -553,7 +553,7 @@ fun DrawScope.drawHUD(s: com.inkandfang.isle.game.WorldState, w: Float, h: Float
         val cd = p.swingCooldown / (p.weapon.swingTime + 0.12f)
         val cw = w * 0.1f
         val ch = h * 0.03f
-        drawRoundRect(Color(0x442A2420), topLeft = Offset(w * 0.72f, h * 0.86f),
+        drawRoundRect(Color(0x442A2420.toInt()), topLeft = Offset(w * 0.72f, h * 0.86f),
             size = Size(cw, ch), cornerRadius = CornerRadius(3f, 3f))
         drawRoundRect(Color(Palette.ember), topLeft = Offset(w * 0.72f, h * 0.86f),
             size = Size(cw * (1f - cd), ch), cornerRadius = CornerRadius(3f, 3f))
@@ -584,9 +584,9 @@ fun DrawScope.drawJoystick(w: Float, h: Float) {
     val jx = w * 0.22f
     val jy = h * 0.78f
     val jr = h * 0.1f
-    drawCircle(Color(0x22F2E8D5), radius = jr * 1.15f, center = Offset(jx, jy),
+    drawCircle(Color(0x22F2E8D5.toInt()), radius = jr * 1.15f, center = Offset(jx, jy),
         style = Stroke(width = 2f))
-    drawCircle(Color(0x22F2E8D5), radius = jr * 0.5f, center = Offset(jx, jy))
+    drawCircle(Color(0x22F2E8D5.toInt()), radius = jr * 0.5f, center = Offset(jx, jy))
 }
 
 fun DrawScope.drawAttackButton(w: Float, h: Float) {
