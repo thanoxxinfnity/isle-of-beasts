@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.IsleOfBeasts" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">#F2E8D5</item>
+    </style>
+</resources>
